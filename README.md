@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="./LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0a0a0a?style=flat-square"></a>
-  <img alt="5 components" src="https://img.shields.io/badge/components-5-de362a?style=flat-square">
+  <img alt="6 components" src="https://img.shields.io/badge/components-6-de362a?style=flat-square">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-0a0a0a?style=flat-square">
   <img alt="Works with shadcn/ui" src="https://img.shields.io/badge/works%20with-shadcn%2Fui-0a0a0a?style=flat-square">
   <img alt="Light and dark" src="https://img.shields.io/badge/light%20%26%20dark-yes-0a0a0a?style=flat-square">
@@ -23,7 +23,7 @@
 </p>
 
 We make sections, components and templates for websites at [Velox Themes](https://veloxthemes.com?utm_source=github&utm_medium=readme). This repository is the part we
-open-sourced: **5 animated React components**, free to use in any project under the MIT license. Each one is
+open-sourced: **6 animated React components**, free to use in any project under the MIT license. Each one is
 plain React with its own scoped CSS and no extra packages. It reads your shadcn/ui colors, fonts and radius, so it looks
 like part of your site in light and dark mode. Install with one command, or copy the files by hand.
 
@@ -87,9 +87,13 @@ Recorded from a fresh Next.js project after installing each component from this 
 <br><a href="https://veloxthemes.com/components/orbiting-cards?utm_source=github&utm_medium=readme"><b>Orbiting Cards</b></a><br>
 <sub>Six cards that fly out from behind a headline into a tilted ring that turns as visitors scroll.</sub>
 </td>
-<td width="50%" valign="middle" align="center">
-<a href="https://veloxthemes.com/components?utm_source=github&utm_medium=readme"><b>More on veloxthemes.com</b></a><br>
-<sub>Sections, components and full templates, each with a live preview.</sub>
+<td width="50%" valign="top">
+<a href="https://veloxthemes.com/components/wave-carousel?utm_source=github&utm_medium=readme"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./.github/assets/showcase/wave-carousel-dark.webp">
+<img alt="Wave Carousel: A draggable row of image cards that shrink along a wave away from the centred one, with a ruler that rises under it and an optional click sound." src="./.github/assets/showcase/wave-carousel-light.webp" width="100%">
+</picture></a>
+<br><a href="https://veloxthemes.com/components/wave-carousel?utm_source=github&utm_medium=readme"><b>Wave Carousel</b></a><br>
+<sub>A draggable row of image cards that shrink along a wave away from the centred one, with a ruler that rises under it and an optional click sound.</sub>
 </td>
 </tr>
 </table>
@@ -129,7 +133,7 @@ The files land in `components/velox-themes/<name>/`. The first install also adds
 CSS (see [Theming](#theming)). Add several at once:
 
 ```bash
-npx shadcn@latest add velox-themes/ui/rolling-counter velox-themes/ui/typewriter-text-effect velox-themes/ui/number-counter velox-themes/ui/orbiting-icons velox-themes/ui/orbiting-cards
+npx shadcn@latest add velox-themes/ui/rolling-counter velox-themes/ui/typewriter-text-effect velox-themes/ui/number-counter velox-themes/ui/orbiting-icons velox-themes/ui/orbiting-cards velox-themes/ui/wave-carousel
 ```
 
 ### Copy and paste
@@ -208,12 +212,14 @@ component follows.
 | [Number Counter](https://veloxthemes.com/components/number-counter?utm_source=github&utm_medium=readme) | `npx shadcn@latest add velox-themes/ui/number-counter` | A number that counts from a start value to an end value, for stats, prices and milestones. |
 | [Orbiting Icons](https://veloxthemes.com/components/orbiting-icons?utm_source=github&utm_medium=readme) | `npx shadcn@latest add velox-themes/ui/orbiting-icons` | Up to eight icon orbs circling a central mark on a tilted ring. Hovering an orb spreads the others apart and reveals its label. |
 | [Orbiting Cards](https://veloxthemes.com/components/orbiting-cards?utm_source=github&utm_medium=readme) | `npx shadcn@latest add velox-themes/ui/orbiting-cards` | Six cards that fly out from behind a headline into a tilted ring that turns as visitors scroll. |
+| [Wave Carousel](https://veloxthemes.com/components/wave-carousel?utm_source=github&utm_medium=readme) | `npx shadcn@latest add velox-themes/ui/wave-carousel` | A draggable row of image cards that shrink along a wave away from the centred one, with a ruler that rises under it and an optional click sound. |
 
 ## Repository layout
 
 ```
 components/<name>/   the component's files and its LICENSE
 registry.json        what the shadcn CLI reads to install from this repository
+images/              default images a component loads (Wave Carousel's photos)
 .github/assets/      the banner and showcase recordings
 ```
 
@@ -227,4 +233,5 @@ copy to HTML, React and Framer, and an MCP server for AI tools, are at [veloxthe
 ## License
 
 [MIT](./LICENSE), Velox Themes. Each component folder carries its own LICENSE. Orbiting Cards also includes Phosphor
-icon paths (MIT, Phosphor Icons), named in its LICENSE.
+icon paths (MIT, Phosphor Icons), named in its LICENSE. Wave Carousel's default images in [`images/`](./images) are free
+photos from [Lummi](https://www.lummi.ai), under the [Lummi License](https://www.lummi.ai/license), not MIT.

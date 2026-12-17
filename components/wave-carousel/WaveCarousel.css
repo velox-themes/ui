@@ -1,0 +1,94 @@
+/* Wave Carousel, free from Velox Themes (MIT). https://veloxthemes.com/components/wave-carousel */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+
+.velox-wave-carousel {
+  /* Design system roles (--vx-*) when a block sets them, otherwise the original look; a prop that is set wins. */
+  --wave-carousel-radius: var(--vx-radius-md, 12px);
+  --wave-carousel-bg: var(--vx-canvas, #f2f2f2);
+  --wave-carousel-ink: var(--vx-text, #0a0a0a);
+  --wave-carousel-tick: var(--vx-border, #d0d0d0);
+  --wave-carousel-font: var(--vx-font-body, "Geist");
+  --wave-carousel-font-weight: var(--vx-body-weight, 400);
+  --wave-carousel-font-size: var(--vx-body-size, 17px);
+  --wave-carousel-font-spacing: var(--vx-body-tracking, -0.17px);
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  overflow: clip;
+  padding: 24px 0 8px;
+  background: var(--wave-carousel-bg);
+  color: var(--wave-carousel-ink);
+  font: var(--wave-carousel-font-weight) var(--wave-carousel-font-size)/1.2 var(--wave-carousel-font), system-ui, sans-serif;
+  letter-spacing: var(--wave-carousel-font-spacing);
+}
+.velox-wave-carousel *, .velox-wave-carousel *::before, .velox-wave-carousel *::after { box-sizing: border-box; }
+.velox-wave-carousel__stage {
+  --card: min(var(--wave-carousel-card-max), 46cqw);
+  position: relative;
+  height: calc(var(--card) * 0.75 + 24px);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.velox-wave-carousel[data-dragging] .velox-wave-carousel__stage, .velox-wave-carousel[data-dragging] .velox-wave-carousel__card { cursor: grabbing; }
+.velox-wave-carousel__track { margin: 0; padding: 0; list-style: none; }
+.velox-wave-carousel__slide { position: absolute; bottom: 0; left: calc(50% - var(--card) / 2); width: var(--card); aspect-ratio: 4 / 3; transform-origin: 50% 100%; }
+/* First paint before the helper runs (seven cards); it then sets every transform, opacity and z-index. */
+.velox-wave-carousel__slide:nth-child(1) { transform: translateX(-216.34%) scale(0.5502); opacity: 0.5; }
+.velox-wave-carousel__slide:nth-child(2) { transform: translateX(-157.81%) scale(0.5643); }
+.velox-wave-carousel__slide:nth-child(3) { transform: translateX(-89.8%) scale(0.74); z-index: 1; }
+.velox-wave-carousel__slide:nth-child(4) { z-index: 2; }
+.velox-wave-carousel__slide:nth-child(5) { transform: translateX(89.8%) scale(0.74); z-index: 1; }
+.velox-wave-carousel__slide:nth-child(6) { transform: translateX(157.81%) scale(0.5643); }
+.velox-wave-carousel__slide:nth-child(7) { transform: translateX(216.34%) scale(0.5502); opacity: 0.5; }
+.velox-wave-carousel__card {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--wave-carousel-radius);
+  overflow: hidden;
+  background: #111111;
+  box-shadow: 0 18px 50px -18px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+.velox-wave-carousel__card:focus-visible { outline: 2px solid var(--wave-carousel-ink); outline-offset: 4px; }
+.velox-wave-carousel__title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.velox-wave-carousel__image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .velox-wave-carousel__card[aria-current="true"]:hover .velox-wave-carousel__image { transform: scale(1.04); }
+}
+.velox-wave-carousel__fade { position: absolute; top: 0; bottom: 0; width: 16%; z-index: 200; pointer-events: none; }
+.velox-wave-carousel__fade--start { left: 0; background: linear-gradient(to right, var(--wave-carousel-bg) 10%, transparent); }
+.velox-wave-carousel__fade--end { right: 0; background: linear-gradient(to left, var(--wave-carousel-bg) 10%, transparent); }
+.velox-wave-carousel[data-edge-fade="false"] .velox-wave-carousel__fade { display: none; }
+.velox-wave-carousel__indicator { position: relative; width: var(--ruler); max-width: 100%; height: max(72px, calc(52px + var(--wave-carousel-font-size) * 1.2)); margin: 40px auto 0; }
+.velox-wave-carousel__ruler { display: flex; gap: 6px; align-items: flex-end; height: 33px; }
+.velox-wave-carousel[data-ruler="false"] .velox-wave-carousel__ruler { visibility: hidden; }
+.velox-wave-carousel__tick { flex: none; width: 2px; height: 33px; background: var(--wave-carousel-tick); transform-origin: 50% 100%; transform: scaleY(0.2727); }
+.velox-wave-carousel__tick--mark {
+  transform: scaleY(0.4848);
+  background: color-mix(in srgb, var(--wave-carousel-ink) calc(var(--active, 0) * 100%), color-mix(in srgb, var(--wave-carousel-tick) 85%, var(--wave-carousel-ink)));
+}
+.velox-wave-carousel__label {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  white-space: nowrap;
+  transform: translateX(clamp(0px, calc(var(--x, 169px) - 50%), calc(min(var(--ruler), 100cqw) - 100%)));
+}
+.velox-wave-carousel__bracket { opacity: 0.5; font-size: calc(var(--wave-carousel-font-size) * 21 / 17); font-weight: 300; }
+/* A container query styles the container's children, never the container itself. */
+@container (max-width: 640px) {
+  .velox-wave-carousel__stage { --card: min(var(--wave-carousel-card-max), 72cqw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .velox-wave-carousel__image { transition: none; }
+}

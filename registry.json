@@ -271,6 +271,52 @@
       "meta": {
         "source": "https://veloxthemes.com/components/orbiting-cards"
       }
+    },
+    {
+      "name": "wave-carousel",
+      "type": "registry:component",
+      "title": "Wave Carousel",
+      "description": "A draggable row of image cards that shrink along a wave away from the centred one, with a ruler that rises under it and an optional click sound. Free from Velox Themes (MIT).",
+      "author": "Velox Themes <https://veloxthemes.com>",
+      "registryDependencies": [
+        "velox-themes/ui/theme"
+      ],
+      "files": [
+        {
+          "path": "components/wave-carousel/WaveCarousel.tsx",
+          "type": "registry:component",
+          "target": "@components/velox-themes/wave-carousel/WaveCarousel.tsx"
+        },
+        {
+          "path": "components/wave-carousel/WaveCarousel.css",
+          "type": "registry:component",
+          "target": "@components/velox-themes/wave-carousel/WaveCarousel.css"
+        },
+        {
+          "path": "components/wave-carousel/initWaveCarousel.js",
+          "type": "registry:component",
+          "target": "@components/velox-themes/wave-carousel/initWaveCarousel.js"
+        },
+        {
+          "path": "components/wave-carousel/initWaveCarousel.d.ts",
+          "type": "registry:component",
+          "target": "@components/velox-themes/wave-carousel/initWaveCarousel.d.ts"
+        },
+        {
+          "path": "components/wave-carousel/LICENSE",
+          "type": "registry:component",
+          "target": "@components/velox-themes/wave-carousel/LICENSE"
+        }
+      ],
+      "categories": [
+        "carousel",
+        "gallery",
+        "animation"
+      ],
+      "docs": "Wave Carousel is free from Velox Themes under the MIT License. More sections, components and templates: https://veloxthemes.com/components/wave-carousel?utm_source=shadcn&utm_medium=cli",
+      "meta": {
+        "source": "https://veloxthemes.com/components/wave-carousel"
+      }
     }
   ]
 }
