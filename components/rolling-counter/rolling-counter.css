@@ -1,0 +1,89 @@
+/* Rolling Counter, free from Velox Themes (MIT). https://veloxthemes.com/components/rolling-counter */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+
+.velox-rolling-counter {
+  /* Settings (component.json). */
+  --rolling-counter-font: var(--vx-font-display, "Geist");
+  --rolling-counter-font-weight: var(--vx-display-weight, 600);
+  --rolling-counter-font-size-default: var(--vx-display-size, 96px);
+  --rolling-counter-font-spacing-default: -3.84px;
+  --rolling-counter-font-size-value: 96;
+  --rolling-counter-roll-time: 1.4;
+  --rolling-counter-bounce: 15;
+  --rolling-counter-spins: 2;
+  --rolling-counter-bg: var(--vx-canvas, #f1f1f1);
+  --rolling-counter-ink: var(--vx-text, #0a0a0a);
+  --rolling-counter-affix: var(--vx-text-muted, #a0a0a0);
+  /* One digit cell. Its top and bottom edges fade, as the pricing price does, without touching a resting digit. */
+  --cell: 1.1em;
+  --fade: 0.18em;
+  container-type: inline-size;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  background: var(--rolling-counter-bg);
+  color: var(--rolling-counter-ink);
+}
+.velox-rolling-counter *, .velox-rolling-counter *::before, .velox-rolling-counter *::after { box-sizing: border-box; }
+
+.velox-rolling-counter__value {
+  /* Sized by the font picker, and kept on one line in a narrow container. */
+  --size: min(var(--rolling-counter-font-size, var(--rolling-counter-font-size-default)), 16cqw);
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+  font-family: var(--rolling-counter-font), system-ui, sans-serif;
+  font-weight: var(--rolling-counter-font-weight);
+  font-size: var(--size);
+  --rolling-counter-set-1: calc(var(--rolling-counter-font-spacing) * var(--size) / var(--rolling-counter-font-size, var(--rolling-counter-font-size-default)));
+  --rolling-counter-set-2: calc(var(--rolling-counter-font-spacing, var(--rolling-counter-font-spacing-default)) * var(--size) / var(--rolling-counter-font-size));
+  letter-spacing: var(--rolling-counter-set-1, var(--rolling-counter-set-2, var(--vx-display-tracking, calc(var(--rolling-counter-font-spacing, var(--rolling-counter-font-spacing-default)) * var(--size) / var(--rolling-counter-font-size, var(--rolling-counter-font-size-default))))));
+  line-height: var(--cell);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.velox-rolling-counter__affix { color: var(--rolling-counter-affix); }
+.velox-rolling-counter__affix:empty { display: none; }
+
+/* The digits replace the typed number once the script runs; the number stays for screen readers. */
+.velox-rolling-counter__digits { display: none; }
+.velox-rolling-counter[data-ready] .velox-rolling-counter__digits { display: inline-flex; }
+.velox-rolling-counter[data-ready] .velox-rolling-counter__number {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A digit is a window onto a 0 to 9 strip that rolls up to the target. Room at the sides, taken back with a
+   negative margin, keeps a digit whose ink runs past its advance width under tight tracking from being cut. */
+.velox-rolling-counter__window {
+  --side: 0.08em;
+  display: inline-block;
+  height: var(--cell);
+  margin: 0 calc(-1 * var(--side));
+  padding: 0 var(--side);
+  overflow: clip;
+  vertical-align: top;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+}
+.velox-rolling-counter__strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+.velox-rolling-counter__strip > span {
+  display: block;
+  height: var(--cell);
+}
+.velox-rolling-counter__symbol {
+  display: inline-block;
+  height: var(--cell);
+  white-space: pre;
+}

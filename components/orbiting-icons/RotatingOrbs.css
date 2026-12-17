@@ -1,0 +1,140 @@
+/* Orbiting Icons, free from Velox Themes (MIT). https://veloxthemes.com/components/orbiting-icons */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap");
+
+.velox-rotating-orbs {
+  --rotating-orbs-surface: var(--vx-surface, #fcfcfd);
+  --rotating-orbs-surface-low: var(--vx-surface-alt, #f1f1f4);
+  --rotating-orbs-accent: var(--vx-highlight, #f8382a);
+  --rotating-orbs-pulse: var(--vx-highlight, #f8382a);
+  --rotating-orbs-line: var(--vx-border, #e6e6ea);
+  --rotating-orbs-ink: var(--vx-text, #0b0b0c);
+  --rotating-orbs-fill: linear-gradient(172deg, var(--rotating-orbs-surface) 0%, var(--rotating-orbs-surface-low) 100%);
+  --rotating-orbs-edge: var(--vx-border, #e4e4e9);
+  --rotating-orbs-focus: var(--vx-focus, #2563eb);
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 720 / 400;
+  margin-inline: auto;
+  color: var(--rotating-orbs-ink);
+  font: 500 15px/1.2 var(--vx-font-body, system-ui, -apple-system, "Segoe UI", sans-serif);
+  letter-spacing: -0.01em;
+}
+.velox-rotating-orbs[data-orb-fill="solid"] { --rotating-orbs-fill: var(--rotating-orbs-surface); }
+.velox-rotating-orbs *, .velox-rotating-orbs *::before { box-sizing: border-box; }
+/* The strings sit under the hub and the opaque orbs, which cover the string they own. */
+.velox-rotating-orbs__lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; }
+.velox-rotating-orbs__string { stroke: var(--rotating-orbs-line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+/* The pulse rides above the orbs so its arc lands on the active orb's rim. */
+.velox-rotating-orbs__pulse { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 95000; overflow: visible; pointer-events: none; }
+.velox-rotating-orbs__pulse path { fill: none; stroke-linecap: butt; }
+.velox-rotating-orbs__hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 50000;
+  display: grid;
+  place-items: center;
+  width: var(--rotating-orbs-hub-size);
+  height: var(--rotating-orbs-hub-size);
+  margin: calc(var(--rotating-orbs-hub-size) / -2);
+  border: 1px solid var(--rotating-orbs-edge);
+  border-radius: 50%;
+  background: var(--rotating-orbs-fill);
+  box-shadow: 0 1.4cqw 3.6cqw rgba(16, 16, 24, 0.09), 0 1px 2px rgba(16, 16, 24, 0.05);
+  color: var(--rotating-orbs-accent);
+}
+.velox-rotating-orbs__glyph { width: 38%; height: 38%; }
+.velox-rotating-orbs__ring { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+/* 0.13889cqw is one unit of the 720-wide design space. */
+.velox-rotating-orbs__orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) translate(calc(var(--rotating-orbs-x) * 0.13889cqw), calc(var(--rotating-orbs-y) * 0.13889cqw));
+}
+.velox-rotating-orbs__satellite {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--rotating-orbs-orb-size);
+  height: var(--rotating-orbs-orb-size);
+  padding: 0;
+  border: 1px solid var(--rotating-orbs-edge);
+  border-radius: 50%;
+  background: var(--rotating-orbs-fill);
+  box-shadow: 0 1.3cqw 3.3cqw rgba(16, 16, 24, 0.1), 0 1px 2px rgba(16, 16, 24, 0.05);
+  color: var(--rotating-orbs-ink);
+  font: inherit;
+  cursor: pointer;
+  transform: scale(var(--rotating-orbs-depth, 1));
+  transition: box-shadow var(--vx-duration, 200ms) var(--vx-ease, ease-out), border-color var(--vx-duration, 200ms) var(--vx-ease, ease-out);
+}
+.velox-rotating-orbs__satellite:focus-visible { outline: 2px solid var(--rotating-orbs-focus); outline-offset: 3px; }
+.velox-rotating-orbs__satellite[data-active], .velox-rotating-orbs__satellite[aria-pressed="true"] {
+  border-color: var(--vx-border-strong, #d6d6de);
+  box-shadow: 0 2.2cqw 4.7cqw rgba(16, 16, 24, 0.16), 0 1px 2px rgba(16, 16, 24, 0.06);
+}
+.velox-rotating-orbs__satellite[aria-pressed="true"] { color: var(--rotating-orbs-accent); }
+.velox-rotating-orbs__mark { display: grid; place-items: center; width: 100%; height: 100%; }
+/* The name floats outside the orb without changing its hit area, counter-scaled to read the same size at any depth. */
+.velox-rotating-orbs__name {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  margin-left: 1.4cqw;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  white-space: nowrap;
+  font-family: var(--rotating-orbs-label-font), system-ui, sans-serif;
+  font-size: max(11px, calc(var(--rotating-orbs-label-font-size-value) * 0.14cqw));
+  font-weight: var(--rotating-orbs-label-font-weight);
+  letter-spacing: var(--rotating-orbs-label-font-spacing);
+  transform: translateY(-50%) scale(calc(1 / var(--rotating-orbs-sat-scale, 1)));
+  transform-origin: left center;
+  translate: -0.8cqw 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 240ms ease-in, translate 240ms ease-in, visibility 0s linear 240ms;
+}
+.velox-rotating-orbs__name::before { content: ""; width: 1.1cqw; height: 1.1cqw; background: var(--rotating-orbs-accent); }
+.velox-rotating-orbs__satellite[data-active] .velox-rotating-orbs__name::before { animation: velox-rotating-orbs-flicker 420ms steps(1, end) 1; }
+@keyframes velox-rotating-orbs-flicker {
+  0%, 17%, 33%, 51%, 69% { opacity: 0; }
+  9%, 25%, 43%, 61%, 100% { opacity: 1; }
+}
+.velox-rotating-orbs__satellite[data-side="left"] .velox-rotating-orbs__name {
+  left: auto;
+  right: 100%;
+  margin-left: 0;
+  margin-right: 1.4cqw;
+  flex-direction: row-reverse;
+  transform-origin: right center;
+  translate: 0.8cqw 0;
+}
+/* Hand-over: the next name waits for the previous one to fade, then fades and slides in. */
+.velox-rotating-orbs__satellite[data-active] .velox-rotating-orbs__name {
+  translate: 0 0;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 320ms ease-out 160ms, translate 320ms ease-out 160ms, visibility 0s;
+}
+/* Changing sides: fade out where it is; the helper then switches the side and it fades back in. */
+.velox-rotating-orbs__satellite[data-active][data-swapping] .velox-rotating-orbs__name {
+  translate: -0.8cqw 0;
+  opacity: 0;
+  transition: opacity 160ms ease-in, translate 160ms ease-in, visibility 0s;
+}
+.velox-rotating-orbs__satellite[data-active][data-swapping][data-side="left"] .velox-rotating-orbs__name { translate: 0.8cqw 0; }
+@media (hover: hover) {
+  .velox-rotating-orbs__satellite:hover { border-color: var(--vx-border-strong, #d6d6de); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .velox-rotating-orbs__satellite,
+  .velox-rotating-orbs__name,
+  .velox-rotating-orbs__satellite[data-active] .velox-rotating-orbs__name,
+  .velox-rotating-orbs__satellite[data-active][data-swapping] .velox-rotating-orbs__name { transition: none; translate: 0 0; }
+  .velox-rotating-orbs__satellite[data-active] .velox-rotating-orbs__name::before { animation: none; }
+}
